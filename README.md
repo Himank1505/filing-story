@@ -1,4 +1,5 @@
 # Filing story
+Live page: https://himank1505.github.io/filing-story/
 
 One page that turns a company's filings into a story a business owner can read in
 a minute, while leaving every figure traceable for a CA or a lawyer.
@@ -222,3 +223,24 @@ and differently shaped ids.
 - The "filed later than usual" note compares a company against its own habit. With
   real due dates in the data it could say something firmer — but due dates are not
   in this data, so it deliberately does not.
+
+## How I built it
+
+I built this with Claude Code and got help from Claude chat.
+
+What AI did: Claude Code wrote the code, tests and README. Claude chat
+reviewed the data, the plan and screenshots, and wrote several of my prompts.
+
+What I decided: Plain HTML, CSS and JavaScript, revenue and profit charts
+first, and GitHub Pages for hosting. For handling the data problems, I mostly
+followed the AI's suggestions.
+
+What I checked myself: I ran the page locally and looked at it on laptop and
+narrow screen widths.
+
+One thing AI got wrong, and how it was fixed: The page said 4 problems changed
+a figure, but converting date formats changes no figure. Claude chat spotted
+it from my screenshot, I asked Claude Code to fix it, and the count became 2.
+
+What I would improve next: An indexed view of revenue (first year = 100), so
+the small early years are easier to compare.

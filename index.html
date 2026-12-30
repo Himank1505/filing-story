@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filing story</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="page-head">
+  <p class="eyebrow">Filing story</p>
+  <h1 id="company-name">Loading&hellip;</h1>
+  <p class="sub" id="company-sub"></p>
+  <p class="sub counts-note" id="company-counts"></p>
+</header>
+
+<main>
+
+  <!-- Status / error band. Hidden until there is something to say. -->
+  <div id="status" class="status" role="status" hidden></div>
+
+  <!-- 1. The chart -->
+  <section id="section-chart" class="card" hidden>
+    <h2>Revenue and profit</h2>
+    <p class="summary" id="summary"></p>
+    <div id="charts"></div>
+  </section>
+
+  <!-- 2. The story -->
+  <section id="section-story" class="card" hidden>
+    <h2>What happened, year by year</h2>
+    <div id="story"></div>
+  </section>
+
+  <!-- 3. The data problems -->
+  <section id="section-issues" class="card" hidden>
+    <h2>Problems found in the data</h2>
+    <p class="sub" id="issues-intro"></p>
+    <div id="issues"></div>
+  </section>
+
+  <!-- Data source. Last, because the default file is the normal case. -->
+  <section class="card source">
+    <h2>Use different data</h2>
+    <p class="sub">This page reads <code>filings.json</code> from its own folder.
+      You can also open a file from your computer, or paste JSON below.</p>
+
+    <div class="source-row">
+      <label class="button" for="file-input">
+        Choose a .json file
+        <input type="file" id="file-input" accept=".json,application/json">
+      </label>
+      <button type="button" class="button button-quiet" id="reload-default">Back to filings.json</button>
+    </div>
+
+    <label class="paste-label" for="paste-input">Or paste JSON</label>
+    <textarea id="paste-input" rows="5" spellcheck="false"
+              placeholder='{ "company": "...", "filings": [ ... ] }'></textarea>
+    <button type="button" class="button" id="paste-go">Use pasted JSON</button>
+  </section>
+
+</main>
+
+<footer class="page-foot">
+  <p>All figures are shown in rupees, converted to one base unit before anything is
+     compared. Lakh is used below &#8377;1 crore and crore from &#8377;1 crore up.
+     Nothing in the data is changed without saying so on this page.</p>
+</footer>
+
+<div id="tooltip" class="tooltip" hidden></div>
+
+<script src="js/load.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

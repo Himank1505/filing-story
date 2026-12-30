@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filing story - tests</title>
+<style>
+  body {
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+    max-width: 50rem;
+    color: #191919;
+    background: #f9f9f9;
+  }
+  h1 { font-size: 1.25rem; }
+  p.lead { color: #666; }
+  #results p { font-weight: 650; font-size: 1.0625rem; }
+  ol { padding-left: 2rem; }
+  li { margin: .25rem 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+  .good { color: #006c10; }
+  .bad { color: #b3282a; }
+  .why { color: #b3282a; margin: .15rem 0 .4rem 0; white-space: pre-wrap; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0b0b0b; color: #efefef; }
+    p.lead { color: #9c9c9c; }
+    .good { color: #53c556; }
+    .bad, .why { color: #eb6263; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Filing story &mdash; tests</h1>
+<p class="lead">One check per data rule, plus the awkward inputs: an empty file,
+invalid JSON, filings with fields missing, very long names, and thirty years of
+accounts. The same checks run from the command line with
+<code>node tests/run-tests.js</code>.</p>
+
+<div id="results"></div>
+
+<script src="../js/load.js"></script>
+<script src="../js/calc.js"></script>
+<script src="../js/render.js"></script>
+<script src="tests.js"></script>
+</body>
+</html>
